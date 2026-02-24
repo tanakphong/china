@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ultimate Chongqing Itinerary (2–7 เม.ย. 2026)</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #0f1a33;
+            --card: #101f3d;
+            --muted: #9fb2d8;
+            --text: #e9f0ff;
+            --accent: #7c5cff;
+            --accent2: #22c55e;
+            --line: rgba(255, 255, 255, .08);
+            --shadow: 0 20px 50px rgba(0, 0, 0, .35);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background:
+                radial-gradient(1200px 700px at 15% 0%, rgba(124, 92, 255, .28), transparent 60%),
+                radial-gradient(900px 500px at 95% 20%, rgba(34, 197, 94, .18), transparent 55%),
+                linear-gradient(180deg, #060a14, var(--bg));
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 18px 46px
+        }
+
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .title {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(22px, 2.3vw, 34px);
+            letter-spacing: .2px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px;
+        }
+
+        .tab {
+            border: 0;
+            color: var(--text);
+            background: transparent;
+            padding: 9px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 13px;
+            opacity: .9;
+            transition: .15s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(124, 92, 255, .85), rgba(124, 92, 255, .35));
+            box-shadow: 0 10px 30px rgba(124, 92, 255, .20);
+            opacity: 1;
+        }
+
+        .chipbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px;
+        }
+
+        .chip {
+            border: 0;
+            color: var(--text);
+            background: transparent;
+            padding: 9px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 13px;
+            opacity: .9;
+            transition: .15s ease;
+            white-space: nowrap;
+        }
+
+        .chip:hover {
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .chip.active {
+            background: linear-gradient(135deg, rgba(34, 197, 94, .75), rgba(34, 197, 94, .22));
+            box-shadow: 0 10px 30px rgba(34, 197, 94, .16);
+            opacity: 1;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 10px 12px;
+            min-width: 280px;
+        }
+
+        .search input {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            outline: none;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .search .hint {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 14px;
+            align-items: start;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 980px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .search {
+                min-width: min(560px, 100%)
+            }
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .panelHeader {
+            padding: 16px 16px 14px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .04), transparent);
+        }
+
+        .panelHeader h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: .2px;
+        }
+
+        .panelHeader .meta {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .list {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rowTop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .time {
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line);
+            padding: 6px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .place {
+            font-size: 16px;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .subline {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .kvItem {
+            background: rgba(0, 0, 0, .18);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .kvLeft {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .k {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .v {
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .06);
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            user-select: none;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, .09)
+        }
+
+        .btn:active {
+            transform: translateY(0px)
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, rgba(124, 92, 255, .95), rgba(124, 92, 255, .35));
+            border-color: rgba(124, 92, 255, .55);
+        }
+
+        .btn.green {
+            background: linear-gradient(135deg, rgba(34, 197, 94, .85), rgba(34, 197, 94, .25));
+            border-color: rgba(34, 197, 94, .55);
+        }
+
+        .btn.map {
+            background: linear-gradient(135deg, rgba(59, 130, 246, .80), rgba(59, 130, 246, .22));
+            border-color: rgba(59, 130, 246, .55);
+        }
+
+        .btn.ghost {
+            background: transparent;
+        }
+
+        .btn.disabled {
+            opacity: .45;
+            pointer-events: none;
+            filter: saturate(.6);
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .05);
+            color: var(--muted);
+        }
+
+        .badge.book {
+            color: #ffd38a;
+            border-color: rgba(255, 211, 138, .35);
+            background: rgba(255, 211, 138, .10)
+        }
+
+        .badge.walk {
+            color: #a7f3d0;
+            border-color: rgba(167, 243, 208, .35);
+            background: rgba(167, 243, 208, .10)
+        }
+
+        .badge.mrt {
+            color: #93c5fd;
+            border-color: rgba(147, 197, 253, .35);
+            background: rgba(147, 197, 253, .10)
+        }
+
+        .badge.didi {
+            color: #fca5a5;
+            border-color: rgba(252, 165, 165, .35);
+            background: rgba(252, 165, 165, .10)
+        }
+
+        .badge.ticket {
+            color: #c4b5fd;
+            border-color: rgba(196, 181, 253, .35);
+            background: rgba(196, 181, 253, .10)
+        }
+
+        .side {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .note {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .note h3 {
+            margin: 0 0 8px;
+            font-size: 14px
+        }
+
+        .note p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .miniList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .miniItem {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px;
+            border: 1px dashed rgba(255, 255, 255, .14);
+            border-radius: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .miniItem strong {
+            color: var(--text);
+            font-weight: 650
+        }
+
+        /* Table */
+        .tableWrap {
+            padding: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .02);
+        }
+
+        thead th {
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .2px;
+            color: var(--muted);
+            padding: 12px 12px;
+            background: rgba(255, 255, 255, .04);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        tbody td {
+            padding: 12px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .tdSmall {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .tdTitle {
+            font-weight: 650
+        }
+
+        .tdCn {
+            color: var(--muted)
+        }
+
+        .tdCoords {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 12px;
+            color: #cfe0ff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            background: rgba(10, 16, 30, .92);
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 999px;
+            padding: 10px 14px;
+            color: var(--text);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .18s ease;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: min(92vw, 680px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-2px)
+        }
+
+        .toast small {
+            color: var(--muted)
+        }
+
+        .footer {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="title">
+                <h1>🗓 Ultimate Chongqing Itinerary</h1>
+                <div class="subtitle">
+                    2–7 เม.ย. 2026 • ปุ่มคัดลอก “สถานที่ / ชื่อจีน / พิกัด” + เปิด Google Maps • มีแท็บ “ตารางรวมทุกวัน”
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="tabs" id="tabs">
+                    <button class="tab active" data-tab="dayView">แยกตามวัน</button>
+                    <button class="tab" data-tab="allTable">ตารางรวมทุกวัน</button>
+                </div>
+
+                <div class="search" title="ค้นหาจากชื่อสถานที่/ชื่อจีน/ไฮไลท์/การเดินทาง/วัน">
+                    🔎
+                    <input id="q" placeholder="ค้นหา เช่น Hongyadong / 洪崖洞 / Day 3 / Cableway / 29.56" />
+                    <span class="hint" id="count"></span>
+                </div>
+
+                <div class="chipbar" id="dayChips" aria-label="เลือกวัน"></div>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- LEFT: content -->
+            <section class="panel" aria-label="รายการสถานที่">
+                <div class="panelHeader">
+                    <div>
+                        <h2 id="panelTitle">Day 1</h2>
+                        <div class="meta" id="panelMeta">Old City + Skyline</div>
+                    </div>
+                    <div id="bulkButtonsDay" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <button class="btn ghost" id="copyAllPlaces">📋 คัดลอก “สถานที่”</button>
+                        <button class="btn ghost" id="copyAllCoords">🧭 คัดลอก “พิกัด”</button>
+                        <button class="btn primary" id="copyAll3">✨ คัดลอก 3 อย่าง</button>
+                    </div>
+
+                    <div id="bulkButtonsTable" class="hidden"
+                        style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <button class="btn ghost" id="copyTablePlaces">📋 คัดลอก “สถานที่” ทั้งหมด</button>
+                        <button class="btn ghost" id="copyTableCoords">🧭 คัดลอก “พิกัด” ทั้งหมด</button>
+                        <button class="btn primary" id="copyTable3">✨ คัดลอก 3 อย่าง ทั้งหมด</button>
+                    </div>
+                </div>
+
+                <!-- Day list -->
+                <div class="list" id="list"></div>
+
+                <!-- All table -->
+                <div class="tableWrap hidden" id="tableWrap">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <span class="badge">ตารางรวมทุกวัน</span>
+                        <span class="meta" style="color:var(--muted); font-size:12px;">เลื่อนแนวนอนได้บนมือถือ •
+                            หัวตาราง sticky</span>
+                    </div>
+                    <div style="overflow:auto; border-radius:16px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="min-width:90px;">Day</th>
+                                    <th style="min-width:80px;">เวลา</th>
+                                    <th style="min-width:260px;">สถานที่</th>
+                                    <th style="min-width:240px;">ชื่อจีน</th>
+                                    <th style="min-width:160px;">พิกัด</th>
+                                    <th style="min-width:260px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT: notes -->
+            <aside class="panel" aria-label="สรุป">
+                <div class="panelHeader">
+                    <div>
+                        <h2>Quick Notes</h2>
+                        <div class="meta">ไฮไลท์ & ทิป</div>
+                    </div>
+                    <span class="badge">Tips</span>
+                </div>
+
+                <div class="side">
+                    <div class="note">
+                        <h3>🗺️ ปุ่ม Google Maps</h3>
+                        <p>
+                            กด “Maps” เพื่อเปิดตำแหน่งจากพิกัด<br />
+                            ถ้ารายการไหนไม่มีพิกัด (เป็น “—”) ปุ่ม Maps จะถูกปิดอัตโนมัติ
+                        </p>
+                    </div>
+
+                    <div class="note">
+                        <h3>✅ วิธีใช้เร็ว ๆ</h3>
+                        <p>
+                            เลือกแท็บ → ใช้ช่องค้นหา → กดคัดลอก/Maps รายแถว<br />
+                            หรือใช้ปุ่มด้านบนเพื่อคัดลอกหลายรายการรวดเดียว
+                        </p>
+                    </div>
+
+                    <div class="note">
+                        <h3>⭐ ไฮไลท์ที่ควรเน้น</h3>
+                        <div class="miniList">
+                            <div class="miniItem"><strong>แลนด์มาร์กดัง</strong><span>Hongyadong, Ciqikou, Raffles City,
+                                    Great Hall, Zoo</span></div>
+                            <div class="miniItem"><strong>Hidden Gems</strong><span>Shibati, Daijiaxiang, Eling 2,
+                                    Graffiti Street, Beicang</span></div>
+                            <div class="miniItem"><strong>Unique</strong><span>Cableway, Ferry, Night Cruise, Hongtudi
+                                    Station</span></div>
+                        </div>
+                    </div>
+
+                    <div class="footer">Offline-ready • HTML file เดียว</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        ✅ คัดลอกแล้ว <small id="toastText"></small>
+    </div>
+
+    <script>
+        // Data from itinerary doc (2–7 Apr 2026)
+        const DATA = [
+            {
+                id: "day1",
+                dayLabel: "Day 1",
+                title: "Old City + Skyline",
+                items: [
+                    { time: "05:00", place: "Chongqing Airport", cn: "重庆江北国际机场", coords: "29.7192,106.6416", highlight: "สนามบินหลัก", travel: "Metro Line 10: T3 → Linjiangmen, 20 stops", book: "—" },
+                    { time: "08:00", place: "Bayi Food Street", cn: "八一路好吃街", coords: "29.5583,106.5755", highlight: "ถนนอาหารดัง", travel: "เดิน 5 นาที", book: "—" },
+                    { time: "10:00", place: "Kuixinglou", cn: "魁星楼", coords: "29.5579,106.5775", highlight: "ตึก 22 ชั้นที่ชั้น 1 อยู่บนสุด", travel: "เดิน 8 นาที", book: "—" },
+                    { time: "11:00", place: "Guotai Arts Center (ตึกตะเกียบ)", cn: "国泰艺术中心", coords: "29.5585,106.5790", highlight: "สถาปัตยกรรมสีแดงโดดเด่น", travel: "เดิน 5 นาที", book: "—" },
+                    { time: "16:30", place: "Luohan Temple", cn: "罗汉寺", coords: "29.5576,106.5757", highlight: "วัดโบราณกลางเมือง", travel: "เดิน 8 นาที", book: "—" },
+                    { time: "17:30", place: "Daijiaxiang", cn: "戴家巷", coords: "29.5601,106.5712", highlight: "ซอยเลาะหน้าผา", travel: "เดิน 12 นาที", book: "—" },
+                    { time: "18:30", place: "Qiansimen Bridge Viewpoint", cn: "千厮门大桥观景步道", coords: "29.5648,106.5739", highlight: "จุดชมวิวสะพานสีแดง", travel: "เดิน 15 นาที", book: "—" },
+                    { time: "19:30", place: "Hongyadong", cn: "洪崖洞", coords: "29.5633,106.5790", highlight: "อาคารไม้โบราณริมแม่น้ำ", travel: "เดิน", book: "ร้านอาหารควรจอง" },
+                ]
+            },
+            {
+                id: "day2",
+                dayLabel: "Day 2",
+                title: "Wulong + Riverside",
+                items: [
+                    { time: "08:00", place: "High-speed Train", cn: "武隆站", coords: "29.3843,107.7560", highlight: "รถไฟไป Wulong", travel: "Metro Line 10 → Chongqing North, 9 stops", book: "ต้องจอง" },
+                    { time: "11:30", place: "Three Natural Bridges", cn: "天生三桥", coords: "29.3270,107.7190", highlight: "หลุมฟ้า สะพานหินธรรมชาติ", travel: "Shuttle bus", book: "ตั๋วหน้างาน" },
+                    { time: "15:30", place: "Furong Cave (optional)", cn: "芙蓉洞", coords: "29.4095,107.7035", highlight: "ถ้ำหินงอกหินย้อย", travel: "Local transport", book: "ตั๋วหน้างาน" },
+                    { time: "18:30", place: "Huguang Hall", cn: "湖广会馆", coords: "29.5535,106.5830", highlight: "อาคารโบราณราชวงศ์ชิง", travel: "MRT กลับเมือง", book: "ตั๋วหน้างาน" },
+                    { time: "20:00", place: "Nanbin Road", cn: "南滨路", coords: "29.5460,106.5940", highlight: "ถนนริมแม่น้ำ ร้านอาหาร+วิวเมือง", travel: "Didi", book: "—" },
+                ]
+            },
+            {
+                id: "day3",
+                dayLabel: "Day 3",
+                title: "Panda + Local Streets",
+                items: [
+                    { time: "09:00", place: "Chongqing Zoo", cn: "重庆动物园", coords: "29.4736,106.4595", highlight: "แพนด้าและสัตว์หายาก", travel: "MRT Line 1+2 → Zoo", book: "—" },
+                    { time: "13:30", place: "Great Hall", cn: "重庆人民大礼堂", coords: "29.5625,106.5510", highlight: "โดมแดงใหญ่ สัญลักษณ์เมือง", travel: "MRT Line 2 → Zengjiayan", book: "—" },
+                    { time: "14:30", place: "Three Gorges Museum", cn: "三峡博物馆", coords: "29.5637,106.5515", highlight: "พิพิธภัณฑ์แม่น้ำแยงซี", travel: "เดิน", book: "—" },
+                    { time: "16:00", place: "Shibati", cn: "十八梯", coords: "29.5528,106.5832", highlight: "ซอยบันไดเก่า บ้านเรือนโบราณ", travel: "Didi", book: "—" },
+                    { time: "17:30", place: "Eling Park", cn: "鹅岭公园", coords: "29.5487,106.5232", highlight: "จุดชมวิวแม่น้ำสองสายบรรจบ", travel: "MRT Line 2 → Eling", book: "—" },
+                    { time: "19:00", place: "Liangjiang River Ferry", cn: "两江轮渡", coords: "29.5665,106.5860", highlight: "นั่งเรือข้ามฟากชมวิว", travel: "Chaotianmen Wharf", book: "ตั๋วหน้างาน" },
+                ]
+            },
+            {
+                id: "day4",
+                dayLabel: "Day 4",
+                title: "Modern + Street Art",
+                items: [
+                    { time: "09:00", place: "Ciqikou Ancient Town", cn: "磁器口古镇", coords: "29.5780,106.4540", highlight: "เมืองโบราณกว่า 1,000 ปี", travel: "MRT Line 1 → Ciqikou", book: "—" },
+                    { time: "13:00", place: "Raffles City", cn: "来福士广场", coords: "29.5650,106.5860", highlight: "ตึกโมเดิร์น จุดชมแม่น้ำสองสี", travel: "MRT Line 1 → Chaotianmen", book: "—" },
+                    { time: "14:30", place: "Liziba Station", cn: "李子坝轻轨站", coords: "29.5560,106.5300", highlight: "รถไฟวิ่งทะลุตึก", travel: "MRT Line 2 → Liziba", book: "—" },
+                    { time: "16:00", place: "Yangtze Cableway", cn: "长江索道", coords: "29.5520,106.5830", highlight: "กระเช้าข้ามแม่น้ำ", travel: "MRT → Xiaoshizi", book: "ต้องจอง" },
+                    { time: "18:00", place: "Eling 2 Factory", cn: "鹅岭二厂", coords: "29.5480,106.5200", highlight: "คอมเพล็กซ์ศิลปะ คาเฟ่ในโรงงานเก่า", travel: "Didi", book: "—" },
+                    { time: "20:00", place: "Graffiti Street", cn: "涂鸦街", coords: "29.5410,106.5100", highlight: "ถนนกราฟฟิตีสีสันสดใส", travel: "Didi", book: "—" },
+                ]
+            },
+            {
+                id: "day5",
+                dayLabel: "Day 5",
+                title: "Shopping + Nightlife",
+                items: [
+                    { time: "10:00", place: "The Ring Mall", cn: "光环购物公园", coords: "29.6090,106.5180", highlight: "ห้างล้ำสมัย มีสวนป่าและน้ำตก", travel: "MRT Line 5 → Chongguang", book: "—" },
+                    { time: "13:00", place: "Guanyinqiao", cn: "观音桥步行街", coords: "29.5710,106.5380", highlight: "ถนนคนเดิน ร้านค้า ของฝาก", travel: "MRT Line 3 → Guanyinqiao", book: "—" },
+                    { time: "15:00", place: "Beicang Culture Park", cn: "北仓文化创意园", coords: "29.5850,106.5500", highlight: "ศิลปะ คาเฟ่ในโกดังเก่า", travel: "Didi", book: "—" },
+                    { time: "17:00", place: "Nine Street", cn: "九街", coords: "29.5740,106.5400", highlight: "ย่านบาร์และไนท์ไลฟ์", travel: "Didi", book: "—" },
+                    { time: "18:30", place: "Chaotianmen Wharf", cn: "朝天门码头", coords: "29.5660,106.5865", highlight: "ท่าเรือหลัก", travel: "MRT Line 1 → Chaotianmen", book: "ต้องจอง" },
+                    { time: "20:00", place: "Night Cruise", cn: "长江夜游", coords: "—", highlight: "ล่องเรือชมไฟเมือง", travel: "Boarding at Chaotianmen", book: "ต้องจอง" },
+                ]
+            },
+            {
+                id: "day6",
+                dayLabel: "Day 6",
+                title: "Departure",
+                items: [
+                    { time: "10:00", place: "Jiefangbei Walk", cn: "解放碑步行街", coords: "—", highlight: "ย่านช้อปปิ้งกลางเมือง", travel: "เดิน", book: "—" },
+                    { time: "15:00", place: "Hongtudi Station", cn: "红土地站", coords: "—", highlight: "สถานี MRT ที่ลึกที่สุดในจีน (31 ชั้น)", travel: "MRT Line 10 → Hongtudi", book: "—" },
+                    { time: "17:00", place: "Airport", cn: "—", coords: "—", highlight: "เดินทางกลับ", travel: "—", book: "—" },
+                ]
+            }
+        ];
+
+        // Helpers
+        const el = (id) => document.getElementById(id);
+        const tabs = el('tabs');
+        const dayChips = el('dayChips');
+        const list = el('list');
+        const tableWrap = el('tableWrap');
+        const tbody = el('tbody');
+        const panelTitle = el('panelTitle');
+        const panelMeta = el('panelMeta');
+        const q = el('q');
+        const count = el('count');
+        const toast = el('toast');
+        const toastText = el('toastText');
+
+        const bulkButtonsDay = el('bulkButtonsDay');
+        const bulkButtonsTable = el('bulkButtonsTable');
+
+        let activeTab = "dayView"; // dayView | allTable
+        let activeDay = DATA[0].id;
+
+        function badgeFor(book) {
+            const t = (book || "").toLowerCase();
+            if (!book || book.trim() === "—") return "";
+            if (t.includes("ต้องจอง") || t.includes("ควรจอง")) return `<span class="badge book">ต้องจอง</span>`;
+            if (t.includes("ตั๋วหน้างาน")) return `<span class="badge ticket">ตั๋วหน้างาน</span>`;
+            return "";
+        }
+        function travelBadges(travel) {
+            const t = (travel || "").toLowerCase();
+            let out = [];
+            if (t.includes("เดิน")) out.push(`<span class="badge walk">เดิน</span>`);
+            if (t.includes("mrt") || t.includes("metro") || t.includes("line")) out.push(`<span class="badge mrt">MRT/Metro</span>`);
+            if (t.includes("didi")) out.push(`<span class="badge didi">Didi</span>`);
+            return out.join(" ");
+        }
+
+        function showToast(msg) {
+            toastText.textContent = msg ? `• ${msg}` : "";
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 1400);
+        }
+
+        async function copyText(text, label) {
+            const val = (text ?? "").toString();
+            try {
+                await navigator.clipboard.writeText(val);
+                showToast(label);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(label);
+            }
+        }
+
+        function coordsOK(coords) {
+            if (!coords) return false;
+            const c = coords.toString().trim();
+            if (c === "—") return false;
+            const parts = c.split(",").map(x => x.trim());
+            if (parts.length !== 2) return false;
+            const lat = Number(parts[0]), lng = Number(parts[1]);
+            return Number.isFinite(lat) && Number.isFinite(lng);
+        }
+        function googleMapsUrl(coords, placeName, cnName) {
+            // If coords valid -> open via "destination" (most reliable)
+            if (coordsOK(coords)) {
+                const parts = coords.toString().trim().split(",").map(x => x.trim());
+                const lat = encodeURIComponent(parts[0]);
+                const lng = encodeURIComponent(parts[1]);
+                // This opens the exact pin reliably
+                return `https://www.google.com/maps/dir/?api=1&destination=${lat}%2C${lng}`;
+            }
+
+            // Fallback: search by Chinese name first, then English/Thai
+            const bestName = (cnName && cnName.trim() && cnName.trim() !== "—")
+                ? cnName.trim()
+                : (placeName && placeName.trim() ? placeName.trim() : "");
+
+            const q2 = encodeURIComponent(bestName || "");
+            return `https://www.google.com/maps/search/?api=1&query=${q2}`;
+        }
+        function googleMapsSearchByName(placeName, cnName) {
+            const bestName = (cnName && cnName.trim() && cnName.trim() !== "—")
+                ? cnName.trim()
+                : (placeName && placeName.trim() ? placeName.trim() : "");
+
+            // เติม Chongqing เพื่อให้แม่นขึ้น
+            const query = encodeURIComponent(bestName + " 重庆");
+            return `https://www.google.com/maps/search/?api=1&query=${query}`;
+        }
+        function escapeHtml(str) {
+            return (str ?? "").toString()
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+        function escapeAttr(str) {
+            return escapeHtml(str).replaceAll("\n", " ");
+        }
+
+        function getDay() {
+            return DATA.find(d => d.id === activeDay) || DATA[0];
+        }
+
+        function renderChips() {
+            dayChips.innerHTML = DATA.map(d => `
+      <button class="chip ${d.id === activeDay ? 'active' : ''}" data-day="${d.id}">
+        ${d.dayLabel}
+      </button>
+    `).join('');
+            [...dayChips.querySelectorAll('button')].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeDay = btn.dataset.day;
+                    render();
+                });
+            });
+        }
+
+        function matchesQueryDay(item, query) {
+            if (!query) return true;
+            const s = query.trim().toLowerCase();
+            const hay = [item.time, item.place, item.cn, item.coords, item.highlight, item.travel, item.book].join(" ").toLowerCase();
+            return hay.includes(s);
+        }
+        function matchesQueryTable(row, query) {
+            if (!query) return true;
+            const s = query.trim().toLowerCase();
+            const hay = [row.dayLabel, row.time, row.place, row.cn, row.coords].join(" ").toLowerCase();
+            return hay.includes(s);
+        }
+
+        function setTab(tabName) {
+            activeTab = tabName;
+            [...tabs.querySelectorAll('.tab')].forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+
+            // Toggle views
+            const isDay = tabName === "dayView";
+            list.classList.toggle('hidden', !isDay);
+            tableWrap.classList.toggle('hidden', isDay);
+
+            // Chips only meaningful in dayView
+            dayChips.classList.toggle('hidden', !isDay);
+
+            // Bulk buttons switch
+            bulkButtonsDay.classList.toggle('hidden', !isDay);
+            bulkButtonsTable.classList.toggle('hidden', isDay);
+
+            // Title/meta swap
+            if (isDay) {
+                const day = getDay();
+                panelTitle.textContent = day.dayLabel;
+                panelMeta.textContent = day.title;
+            } else {
+                panelTitle.textContent = "All Days";
+                panelMeta.textContent = "ตารางรวมทุกวัน";
+            }
+            render();
+        }
+
+        function renderDayView() {
+            renderChips();
+            const day = getDay();
+            panelTitle.textContent = day.dayLabel;
+            panelMeta.textContent = day.title;
+
+            const query = q.value || "";
+            const filtered = day.items.filter(it => matchesQueryDay(it, query));
+            count.textContent = query.trim() ? `${filtered.length}/${day.items.length}` : `${day.items.length}`;
+
+            list.innerHTML = filtered.map(it => {
+                const mapUrlCoords = coordsOK(it.coords)
+                    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(it.coords)}`
+                    : googleMapsSearchByName(it.place, it.cn);
+                const mapUrlSearch = googleMapsSearchByName(it.place, it.cn);
+                return `
+      <article class="card">
+        <div class="rowTop">
+          <div style="min-width:0">
+            <div class="time">${escapeHtml(it.time || "—")}</div>
+            <h3 class="place" title="${escapeHtml(it.place)}">${escapeHtml(it.place)}</h3>
+            <div class="subline">
+              ${badgeFor(it.book)}
+              ${travelBadges(it.travel)}
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end">
+            <button class="btn green" data-copy="place" data-value="${escapeAttr(it.place)}">📋 สถานที่</button>
+            <button class="btn" data-copy="cn" data-value="${escapeAttr(it.cn)}">🀄 ชื่อจีน</button>
+            <button class="btn" data-copy="coords" data-value="${escapeAttr(it.coords)}">🧭 พิกัด</button>
+            <a class="btn map"
+                href="${mapUrlSearch}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="ค้นหาด้วยชื่อสถานที่">
+                🗺️ Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="kv">
+          <div class="kvItem">
+            <div class="kvLeft">
+              <div class="k">ชื่อจีน</div>
+              <div class="v" title="${escapeHtml(it.cn)}">${escapeHtml(it.cn || "—")}</div>
+            </div>
+            <button class="btn ghost" data-copy="cn" data-value="${escapeAttr(it.cn)}">คัดลอก</button>
+          </div>
+
+          <div class="kvItem">
+            <div class="kvLeft">
+              <div class="k">พิกัด</div>
+              <div class="v" title="${escapeHtml(it.coords)}">${escapeHtml(it.coords || "—")}</div>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" data-copy="coords" data-value="${escapeAttr(it.coords)}">คัดลอก</button>
+              <a class="btn map ghost"
+                href="${mapUrlCoords}"
+                target="_blank"
+                rel="noopener noreferrer">
+                เปิด Maps
+                </a>
+            </div>
+          </div>
+        </div>
+      </article>`;
+            }).join('');
+
+            // Bind copy buttons
+            [...list.querySelectorAll('[data-copy]')].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const value = btn.dataset.value || "";
+                    const type = btn.dataset.copy || "";
+                    const labelMap = { place: "คัดลอกสถานที่", cn: "คัดลอกชื่อจีน", coords: "คัดลอกพิกัด" };
+                    copyText(value, labelMap[type] || "คัดลอกแล้ว");
+                });
+            });
+
+            // Bulk (filtered in current day)
+            el('copyAllPlaces').onclick = () => {
+                const text = filtered.map(x => x.place).filter(Boolean).join("\n");
+                copyText(text || "", "คัดลอกสถานที่ (ตามผลค้นหา)");
+            };
+            el('copyAllCoords').onclick = () => {
+                const text = filtered.map(x => x.coords).filter(Boolean).join("\n");
+                copyText(text || "", "คัดลอกพิกัด (ตามผลค้นหา)");
+            };
+            el('copyAll3').onclick = () => {
+                const text = filtered.map(x => `${x.place} | ${x.cn} | ${x.coords}`).join("\n");
+                copyText(text || "", "คัดลอก 3 อย่าง (ตามผลค้นหา)");
+            };
+        }
+
+        function flattenRows() {
+            const rows = [];
+            for (const d of DATA) {
+                for (const it of d.items) {
+                    rows.push({
+                        dayId: d.id,
+                        dayLabel: d.dayLabel,
+                        time: it.time || "—",
+                        place: it.place || "—",
+                        cn: it.cn || "—",
+                        coords: it.coords || "—"
+                    });
+                }
+            }
+            return rows;
+        }
+
+        function renderAllTable() {
+            const rowsAll = flattenRows();
+            const query = q.value || "";
+            const rows = rowsAll.filter(r => matchesQueryTable(r, query));
+            count.textContent = query.trim() ? `${rows.length}/${rowsAll.length}` : `${rowsAll.length}`;
+
+            tbody.innerHTML = rows.map((r, i) => {
+                const ok = coordsOK(r.coords);
+                const mapUrl = googleMapsUrl(r.coords, r.place, r.cn);
+                return `
+        <tr>
+          <td class="tdSmall">${escapeHtml(r.dayLabel)}</td>
+          <td class="tdSmall">${escapeHtml(r.time)}</td>
+          <td>
+            <div class="tdTitle" title="${escapeHtml(r.place)}">${escapeHtml(r.place)}</div>
+          </td>
+          <td class="tdCn" title="${escapeHtml(r.cn)}">${escapeHtml(r.cn)}</td>
+          <td class="tdCoords" title="${escapeHtml(r.coords)}">${escapeHtml(r.coords)}</td>
+          <td>
+            <div class="actions">
+              <button class="btn green" data-copy="place" data-value="${escapeAttr(r.place)}">📋 สถานที่</button>
+              <button class="btn" data-copy="cn" data-value="${escapeAttr(r.cn)}">🀄 ชื่อจีน</button>
+              <button class="btn" data-copy="coords" data-value="${escapeAttr(r.coords)}">🧭 พิกัด</button>
+              <a class="btn map ${ok ? '' : 'disabled'}" href="${mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ Maps</a>
+            </div>
+          </td>
+        </tr>
+      `;
+            }).join('');
+
+            // Bind copy buttons in table
+            [...tbody.querySelectorAll('[data-copy]')].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const value = btn.dataset.value || "";
+                    const type = btn.dataset.copy || "";
+                    const labelMap = { place: "คัดลอกสถานที่", cn: "คัดลอกชื่อจีน", coords: "คัดลอกพิกัด" };
+                    copyText(value, labelMap[type] || "คัดลอกแล้ว");
+                });
+            });
+
+            // Bulk for table (filtered)
+            el('copyTablePlaces').onclick = () => {
+                const text = rows.map(x => x.place).filter(Boolean).join("\n");
+                copyText(text || "", "คัดลอกสถานที่ทั้งหมด (ตามผลค้นหา)");
+            };
+            el('copyTableCoords').onclick = () => {
+                const text = rows.map(x => x.coords).filter(Boolean).join("\n");
+                copyText(text || "", "คัดลอกพิกัดทั้งหมด (ตามผลค้นหา)");
+            };
+            el('copyTable3').onclick = () => {
+                const text = rows.map(x => `${x.dayLabel} ${x.time} | ${x.place} | ${x.cn} | ${x.coords}`).join("\n");
+                copyText(text || "", "คัดลอก 3 อย่างทั้งหมด (ตามผลค้นหา)");
+            };
+        }
+
+        function render() {
+            if (activeTab === "dayView") renderDayView();
+            else renderAllTable();
+        }
+
+        // Tab events
+        [...tabs.querySelectorAll('.tab')].forEach(btn => {
+            btn.addEventListener('click', () => setTab(btn.dataset.tab));
+        });
+
+        // Day chips created inside renderDayView
+        // Search input re-renders current view
+        q.addEventListener('input', render);
+
+        // Init
+        renderChips();
+        render();
+    </script>
+</body>
+
+</html>
